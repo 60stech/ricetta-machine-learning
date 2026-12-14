@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+dati.csv
+hierarchical_sales_data.csv
+previsioni_test.csv
