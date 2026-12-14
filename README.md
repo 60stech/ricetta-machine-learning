@@ -6,7 +6,7 @@ Repo del video e della guida 60s Tech. Guida gratuita: https://60stech.it/guide
 
 ## Cos’è la baseline, in parole semplici
 
-Esempio: lunedì scorso hai venduto 12 unità di un prodotto. **La baseline prevede 12 anche questo lunedì**: stessa quantità di 7 giorni prima, nessuna intelligenza. È il metro onesto da battere: se il modello non sbaglia meno di questa regola stupida, non serve. Nei dati veri l'errore medio è **3,23 unità al giorno per la baseline e 2,28 per il modello**: solo così sai che il modello aggiunge qualcosa.
+Esempio: lunedì scorso hai venduto 12 unità di un prodotto. **La baseline prevede 12 anche questo lunedì**: stessa quantità di 7 giorni prima, nessuna intelligenza. È il metro onesto da battere: se il modello non sbaglia meno di questa regola stupida, non serve. Nei dati veri l'errore medio è **3,23 unità al giorno per la baseline e 2,28 per il modello**. Differenza: **3,23 − 2,28 = 0,95 unità in meno a previsione**. Miglioramento: **0,95 / 3,23 = 29,4%, circa 29%**. In parole semplici: su 100 previsioni, circa **95 unità di errore in meno** in totale.
 
 ## Cosa fa
 
@@ -89,7 +89,7 @@ Eseguiti il 14/12/2026 sul dataset ufficiale. Training 2014-2017, test 2018 mai 
 | Random forest | 2,38 |
 | Gradient boosting | 2,28 |
 
-Miglioramento gradient boosting contro la baseline: **29,4%**. Vendita media nel test: 3,44 unità/giorno per SKU.
+Miglioramento gradient boosting contro la baseline: **29,4%**, circa **29%**. Calcolo esplicito: **3,23 − 2,28 = 0,95** unità di errore in meno a previsione; **0,95 / 3,23 = 0,294**. Su 100 previsioni sono circa **95 unità di errore in meno** in totale. Vendita media nel test: 3,44 unità/giorno per SKU.
 
 Caveat onesto: aggregando tutto in un'unica serie totale giornaliera, media 406 unità/giorno, il modello non batte la baseline, MAE 102,8 contro 90,5. La ricetta funziona prevedendo prodotto per prodotto, non sul totale.
 
