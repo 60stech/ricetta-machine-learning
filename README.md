@@ -4,6 +4,10 @@ Prevedere le unità di pasta vendute domani, prodotto per prodotto, senza saper 
 
 Repo del video e della guida 60s Tech. Guida gratuita: https://60stech.it/guide
 
+## Cos’è la baseline, in parole semplici
+
+Esempio: lunedì scorso hai venduto 12 unità di un prodotto. **La baseline prevede 12 anche questo lunedì**: stessa quantità di 7 giorni prima, nessuna intelligenza. È il metro onesto da battere: se il modello non sbaglia meno di questa regola stupida, non serve. Nei dati veri l'errore medio è **3,23 unità al giorno per la baseline e 2,28 per il modello**: solo così sai che il modello aggiunge qualcosa.
+
 ## Cosa fa
 
 - Scarichi i dati reali dalla fonte ufficiale.
@@ -51,6 +55,22 @@ python train.py
 
 `train.py` legge `dati.csv` con colonne `data,prodotto,quantita,promo`, usa tutti gli anni tranne l'ultimo per il training e l'ultimo anno come test mai visto. Stampa MAE del modello e MAE della baseline e scrive `previsioni_test.csv`.
 
+## Previsione per un prodotto in una data specifica
+
+Dopo `python prepara_dati.py`, chiedi un singolo prodotto in un singolo giorno:
+
+```bash
+python predict.py --prodotto "QTY_1_1" --data 2019-01-15
+```
+
+Usa il nome esatto presente nella colonna `prodotto` di `dati.csv`. Se quel giorno è in promozione aggiungi `--promo 1`.
+
+Output: previsione del modello, la baseline (quantità di 7 giorni prima) e intervallo prudente dagli errori dell'ultimo anno prima della data richiesta. Il modello si addestra solo con dati prima della data: niente leakage. Se la data è oltre l'ultimo giorno disponibile, lo script procede giorno per giorno usando le previsioni come storico provvisorio e avvisa che l'incertezza cresce. Se il prodotto non esiste, suggerisce i nomi simili.
+
+Prompt per chi non programma, da incollare nella propria AI:
+
+> Usa il repository https://github.com/60stech/ricetta-machine-learning. Voglio la previsione per il prodotto [nome esatto] nella data [AAAA-MM-GG]. Controlla prima Python, prepara ambiente virtuale e dipendenze, scarica il dataset solo dalla fonte ufficiale, esegui prepara_dati.py e i test, poi lancia predict.py con quel prodotto e quella data. Spiegami in linguaggio semplice previsione, la baseline e intervallo prudente. Se il prodotto non esiste, mostrami i nomi simili senza inventarne uno.
+
 ## Test
 
 ```bash
@@ -79,7 +99,8 @@ Nota: `train.py` nel repo esegue il gradient boosting e il confronto con la base
 
 - `prepara_dati.py` — converte il CSV ufficiale in `dati.csv`
 - `train.py` — feature, training, test e confronto con la baseline
-- `tests/test_train.py` — test automatici, inclusa verifica anti-leakage
+- `predict.py` — previsione per un prodotto in una data specifica
+- `tests/test_train.py`, `tests/test_predict.py` — test automatici, inclusa verifica anti-leakage
 - `requirements.txt` — pandas, scikit-learn, pytest
 
 ## Licenze
