@@ -85,7 +85,7 @@ Nota: `train.py` nel repo esegue il gradient boosting e il confronto con la base
 ## Licenze
 
 - Dataset: vedi licenza e citazione sopra; non ridistribuito qui.
-- Codice: da confermare dal proprietario prima della pubblicazione pubblica, consigliata MIT.
+- Codice: MIT License, vedi LICENSE.
 
 ## 60s Tech
 
